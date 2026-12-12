@@ -7,6 +7,8 @@
 
 [**下载 Windows 版（x64）**](https://github.com/MastLSF/agentic-autobattler/releases/download/v0.3.4.1-demo/AgenticAutoBattler-v0.3.4.1-demo-win-x64.zip) · [发布说明与校验码](https://github.com/MastLSF/agentic-autobattler/releases/tag/v0.3.4.1-demo) · [免下载试玩](https://mastlsf.github.io/agentic-autobattler/) · [接入外部 Agent](game/external/SKILL.md)
 
+**QQ 交流群：1139898628** · 欢迎分享阵容、交流战术和反馈试玩体验。
+
 <p align="center">
   <img src="docs/media/combat-showcase.gif" alt="Agentic Auto-Battler 3D 4v4 实机交战演示" width="760">
 </p>
