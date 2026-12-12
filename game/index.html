@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Agentic Auto-Battler v0.3.4.1-demo</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css?v=0.3.4.1-demo-pool1">
+<link rel="stylesheet" href="agent.css?v=3.3-dev3-r5">
+<link rel="stylesheet" href="ai/view.css?v=3.3-dev3-r5">
+</head>
+<body>
+<div class="stage">
+  <canvas id="field" aria-label="4 对 4 三维战术场。左键部署或选中，WASD 平移，Q/E 或右键旋转，R/F 俯仰，滚轮缩放。" tabindex="0"></canvas>
+  <canvas id="hud2d" class="hud-overlay" aria-hidden="true"></canvas>
+  <p id="fieldError" class="field-error" role="status" hidden>当前浏览器无法启用 WebGL。请在支持 WebGL 的浏览器中打开战场。</p>
+</div>
+
+<header class="hud-top">
+  <div class="hud-group left">
+    <button class="button api" id="compiler" title="展开/收起战术助手"><span aria-hidden="true">⌘</span> 战术助手</button>
+    <button class="button replay-trigger" id="replays" title="展开/收起战报回放列表"><span aria-hidden="true">▶</span> 回放</button>
+     <button class="button" id="matchPool" title="上传当前配置或从匹配池拉取对手">匹配池</button>
+    <nav aria-label="对战模式">
+      <button id="sandbox" class="nav active">沙盒演练</button>
+      <button id="tournament" class="nav">锦标赛</button>
+    </nav>
+    <div class="run-pills">
+      <span class="pill"><small id="roundLabel">演练</small><strong id="round">FREE</strong></span>
+      <button id="reset" class="icon-btn" title="重新开始当前模式" aria-label="重新开始当前模式">↺</button>
+    </div>
+  </div>
+
+  <div class="hud-group center">
+    <button id="intel" class="button foe-btn" title="查看或切换敌方镜像阵容"><i class="dot coral"></i><span id="foeName">砂线巡队</span></button>
+    <span class="phase" id="phase">部署阶段</span>
+    <span class="clock" id="clock">00:00.0</span>
+  </div>
+
+  <div class="hud-group right">
+    <button class="button codex-trigger" id="codex"><span aria-hidden="true">📖</span> 单位百科</button>
+    <button class="button drawer-toggle active" id="toggleDrawer" title="展开/收起机体工坊 (Tab)">▦ 工坊</button>
+    <button class="icon-btn lang-btn" id="langToggle" data-no-i18n title="Switch to English UI" aria-label="Switch to English">EN</button>
+    <button class="icon-btn" id="guide" title="试玩指南与接入说明" aria-label="试玩指南">?</button>
+    <button class="icon-btn" id="fullscreen" title="切换全屏 (F11)" aria-label="切换全屏">⛶</button>
+  </div>
+</header>
+
+<aside class="panel inspector" id="drawer" aria-label="机体工坊">
+  <div class="panel-head compact-head">
+    <span class="mono muted small" id="slotCode">SLOT 01</span>
+    <button id="closeDrawer" class="icon-btn compact" title="收起工坊，全屏观战" aria-label="收起工坊">»</button>
+  </div>
+  <div class="profile">
+    <div class="profile-art"><canvas id="portrait" aria-label="选中机体示意图"></canvas></div>
+    <div class="profile-copy"><span id="modelCode" class="kicker"></span><h3 id="unitName"></h3><span id="unitRole"></span></div>
+  </div>
+  <div class="profile-foot">
+    <dl class="profile-stats">
+      <div><dt>装甲</dt><dd id="hp"></dd></div>
+      <div><dt>移速</dt><dd id="move"></dd></div>
+      <div><dt>射程</dt><dd id="weaponRange"></dd></div>
+      <div><dt>间隔</dt><dd id="reload"></dd></div>
+    </dl>
+    <div class="profile-actions">
+      <button id="workshopCodex" class="minor" title="在单位百科中查看当前机体">百科</button>
+      <button id="swap" class="textbutton orange">更换机体 ⇄</button>
+    </div>
+  </div>
+  <div class="tabs" role="tablist" aria-label="工坊">
+    <button data-tab="firmware" role="tab">战术固件</button>
+    <button data-tab="library" role="tab">固件库</button>
+  </div>
+  <button id="unitCompiler" class="minor">单机固件编译 / JSON 导入</button>
+  <div id="workshop" class="workshop"></div>
+</aside>
+
+<section id="report" class="panel report-overlay" hidden></section>
+
+<footer class="hud-bottom">
+  <div class="dock-pod squad-pod">
+    <div id="sides" role="group" aria-label="选择编队">
+      <button data-side="0" aria-pressed="true">我方</button>
+      <button data-side="1" aria-pressed="false">敌方</button>
+    </div>
+    <div id="slots" class="slot-grid"></div>
+  </div>
+  <div class="dock-pod control-pod">
+    <span id="hint" class="hint-text">左键部署 · WASD 平移 · Q/E/右键旋转 · 滚轮缩放</span>
+    <div class="camera-presets" aria-label="相机预设">
+      <button class="minor sel" data-pitch="0.66" aria-pressed="true" title="斜视 · 38°">斜视</button>
+      <button class="minor" data-pitch="0.31" aria-pressed="false" title="侧观 · 18°">侧观</button>
+      <button class="minor" data-pitch="1.40" aria-pressed="false" title="俯视 · 80°">俯视</button>
+    </div>
+    <div class="zoombox" aria-label="视角缩放">
+      <button id="zoomOut" class="minor" title="缩小视角">−</button>
+      <span id="zoomLabel" class="mono small">100%</span>
+      <button id="zoomIn" class="minor" title="放大视角">＋</button>
+      <button id="zoomFit" class="minor" title="居中并适配全场">适配</button>
+    </div>
+    <div class="speedbox" aria-label="播放速度"><div id="speeds"></div></div>
+    <button id="pause" class="button" hidden>暂停</button>
+    <button id="fastFinish" class="button" hidden title="立即结算当前对局或回放">快速结束 ⏭</button>
+    <button class="button primary" id="launch">开始交战 <span>▶</span></button>
+  </div>
+</footer>
+
+<dialog id="modal" aria-labelledby="dialogTitle">
+  <div class="dialog-top">
+    <div><span class="kicker" id="dialogCode"></span><h2 id="dialogTitle"></h2></div>
+    <button id="close" class="icon-btn" aria-label="关闭">×</button>
+  </div>
+  <div id="dialogBody"></div>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="vendor/three.min.js"></script>
+<script src="brand.js?v=0.3.4.1-demo-pool1"></script>
+<script src="i18n.js?v=0.3.4.1-demo-pool1"></script>
+<script src="onboarding-skill.js?v=0.3.4.1-demo-pool1"></script>
+<script src="tactics.js?v=0.3.4.1-demo-pool1"></script>
+<script src="data.js?v=0.3.4.1-demo-pool1"></script>
+<script src="engine.js?v=0.3.4.1-demo-pool1"></script>
+<script src="render.js?v=0.3.4.1-demo-pool1"></script>
+<script src="vendor/markdown-it.umd.min.js?v=0.3.4.1-demo-pool1"></script>
+<script src="ai/model.js?v=0.3.4.1-demo-pool1"></script>
+<script src="ai/loop.js?v=0.3.4.1-demo-pool1"></script>
+<script src="ai/view.js?v=0.3.4.1-demo-pool1"></script>
+<script src="tools.js?v=0.3.4.1-demo-pool1"></script>
+<script src="llm.js?v=0.3.4.1-demo-pool1"></script>
+<script src="harness.js?v=0.3.4.1-demo-pool1"></script>
+<script src="vision.js?v=0.3.4.1-demo-pool1"></script>
+<script src="review.js?v=0.3.4.1-demo-pool1"></script>
+<script src="ai/profiles.js?v=0.3.4.1-demo-pool1"></script>
+<script src="ai/sessions.js?v=0.3.4.1-demo-pool1"></script>
+<script src="ai/skills.js?v=0.3.4.1-demo-pool1"></script>
+<script src="agent.js?v=0.3.4.1-demo-pool1"></script>
+<script src="match.js?v=0.3.4.1-demo-pool1"></script>
+<script src="app.js?v=0.3.4.1-demo-pool1"></script>
+</body></html>

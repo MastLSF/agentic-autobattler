@@ -1,0 +1,21 @@
+/desktop-runtime/
+/dist/
+/.agent-traces/
+/.forge-arena-profile/
+/.agentic-autobattler-profile/
+.env
+.env.*
+!.env.example
+
+# Large reproducible experiment dumps
+experiments/**/*.jsonl
+experiments/unit-probe/baseline.json
+experiments/unit-probe/mobility.json
+experiments/adversarial-roster/programmable-duel/round-*-results-public.json
+experiments/adversarial-roster/programmable-duel/private-results/
+experiments/duel-*/
+
+# Self-hosted pool entries contain private management tokens
+/server/data/
+/match-data/
+/server/match-data/
