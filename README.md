@@ -5,7 +5,7 @@
   <sub>简体中文 | <a href="README.en.md">English</a></sub>
 </p>
 
-[**下载 Windows 版（x64）**](https://github.com/MastLSF/agentic-autobattler/releases/download/v0.3.4.1-demo/AgenticAutoBattler-v0.3.4.1-demo-win-x64.zip) · [发布说明与校验码](https://github.com/MastLSF/agentic-autobattler/releases/tag/v0.3.4.1-demo) · [接入外部 Agent](game/external/SKILL.md)
+[**下载 Windows 版（x64）**](https://github.com/MastLSF/agentic-autobattler/releases/download/v0.3.4.1-demo/AgenticAutoBattler-v0.3.4.1-demo-win-x64.zip) · [发布说明与校验码](https://github.com/MastLSF/agentic-autobattler/releases/tag/v0.3.4.1-demo) · [免下载试玩](https://mastlsf.github.io/agentic-autobattler/) · [接入外部 Agent](game/external/SKILL.md)
 
 <p align="center">
   <img src="docs/media/combat-showcase.gif" alt="Agentic Auto-Battler 3D 4v4 实机交战演示" width="760">
@@ -42,7 +42,7 @@
 > **Windows SmartScreen 提示**：Demo 1 暂未购买商业代码签名证书，首次双击可能弹出「Windows 已保护你的电脑」拦截提示，点击 **「更多信息 → 仍要运行」** 即可；也可直接审阅源码后用方式 B 在浏览器零安装运行。
 
 ### 方式 B · 纯浏览器零安装直玩
-- 直接用现代浏览器打开 `game/index.html`（若仓库开启了 **GitHub Pages**，访问站点根目录也会自动跳转至 `./game/`）。
+- [免下载试玩](https://mastlsf.github.io/agentic-autobattler/)，或下载源码后用现代浏览器打开 `game/index.html`。
 - 完整 3D 战场、10 机百科、5 关挑战、工坊与内置 BYOK 助手均可在浏览器离线运行（仅本机外部 CLI/MCP 网关需桌面版）。
 
 ---

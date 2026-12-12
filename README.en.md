@@ -5,7 +5,7 @@
   <sub><a href="README.md">简体中文</a> | English</sub>
 </p>
 
-[**Download for Windows x64**](https://github.com/MastLSF/agentic-autobattler/releases/download/v0.3.4.1-demo/AgenticAutoBattler-v0.3.4.1-demo-win-x64.zip) · [Release notes and checksum](https://github.com/MastLSF/agentic-autobattler/releases/tag/v0.3.4.1-demo) · [Connect an external agent](game/external/SKILL.md)
+[**Download for Windows x64**](https://github.com/MastLSF/agentic-autobattler/releases/download/v0.3.4.1-demo/AgenticAutoBattler-v0.3.4.1-demo-win-x64.zip) · [Release notes and checksum](https://github.com/MastLSF/agentic-autobattler/releases/tag/v0.3.4.1-demo) · [Play in browser](https://mastlsf.github.io/agentic-autobattler/) · [Connect an external agent](game/external/SKILL.md)
 
 <p align="center">
   <img src="docs/media/combat-showcase.gif" alt="Agentic Auto-Battler 3D 4v4 combat showcase" width="760">
@@ -42,7 +42,7 @@
 > **Windows SmartScreen Notice**: Demo 1 binaries are not yet code-signed, so Windows Defender SmartScreen may display *"Windows protected your PC"*. Click **More info → Run anyway**, or inspect the source and run directly in any modern browser via Option B.
 
 ### Option B · Instant Browser Play (Zero Install)
-- Open **`game/index.html`** directly in Chrome / Edge / Firefox (or host this repository on **GitHub Pages**, which redirects `/` to `./game/`).
+- [Play in your browser](https://mastlsf.github.io/agentic-autobattler/) or open `game/index.html` locally after downloading the source.
 - Full 3D arena, 10 mechs, 5-stage gauntlet, Workshop, and built-in BYOK Assistant all run locally in the browser. *(Only the local external CLI/MCP bridge requires the desktop client.)*
 
 ---
